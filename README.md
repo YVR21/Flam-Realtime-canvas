@@ -1,14 +1,21 @@
-# Collaborative Canvas (Minimal)
-## Quick start
-1. npm install
-2. npm start
-3. Open http://localhost:3000 in multiple browser tabs to test collaboration.
-## Features
-- Brush & Eraser, color, stroke width.
-- Real-time partial stroke streaming.
-- Server-authoritative op-log with seq numbers.
-- Global undo/redo (uses op:hide + inverse ops).
-- Theme toggle (canvas background only).
-## Limitations
-- No authentication.
-- Persistence not implemented (ops in-memory).
+#Collaborative Canvas (Minimal)
+
+A real-time, multi-user drawing canvas built using **Vanilla JavaScript (HTML5 Canvas)** and **Node.js + Socket.IO**.  
+Multiple users can draw simultaneously, see each other’s cursors, and share undo/redo/theme states in real time.
+
+---
+
+##Live Demo
+[https://flam-realtime-canvas.onrender.com/](https://flam-realtime-canvas.onrender.com/)
+
+---
+
+##Quick Start
+
+1. Install dependencies:
+   ```bash
+   npm install
+
+2. Run:
+   ```bash
+   npm start
