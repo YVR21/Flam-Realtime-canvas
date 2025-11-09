@@ -1,0 +1,457 @@
+/* ==========================================================================
+   Collaborative Canvas — Styles (clean / well-formatted)
+   ========================================================================== */
+
+/* --------------------------
+   Variables
+   -------------------------- */
+:root {
+  --topbar-bg: #ffffff;
+  --accent: #2563eb;
+  --danger: #dc3545;
+  --canvas-bg-light: #ffffff;
+  --canvas-bg-dark: #071126;
+  --canvas-bg: var(--canvas-bg-light);
+  --text: #0f172a;
+  --muted: #6b7280;
+
+  --toolbar-height: 72px;
+  --radius: 10px;
+  --gap: 12px;
+}
+
+/* --------------------------
+   Base / Reset
+   -------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #f2f4f8;
+  color: var(--text);
+}
+
+a,
+button {
+  font-family: inherit;
+}
+
+/* --------------------------
+   Topbar / Toolbar
+   -------------------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+
+  padding: 10px 14px;
+  background: var(--topbar-bg);
+
+  box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+  height: var(--toolbar-height);
+
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  flex-wrap: nowrap;
+}
+
+/* Left tools (name input + join) */
+.left-tools {
+  /* original had top padding; kept intentionally to preserve current vertical alignment */
+  padding-top: 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+#name {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  width: 160px;
+  background: transparent;
+  color: var(--text);
+}
+
+#joinBtn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+/* --------------------------
+   Tools area (groups)
+   -------------------------- */
+.tools {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-left: 6px;
+  flex: 1 1 auto;
+}
+
+.tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  white-space: nowrap;
+}
+
+.tool-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Buttons inside tool groups */
+.tool-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tool-btn {
+  padding: 8px 10px;
+  min-width: 40px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.tool-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.04);
+}
+
+.tool-btn.selected {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.14);
+}
+
+/* --------------------------
+   Color & Stroke controls
+   -------------------------- */
+.color-row input {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+.stroke-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#width {
+  width: 120px;
+}
+
+.width-label {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* --------------------------
+   Right controls (theme)
+   -------------------------- */
+.right-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  display: inline-block;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #ddd;
+  border-radius: 26px;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.18s ease;
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.12);
+}
+
+.switch input:checked + .slider {
+  background: var(--accent);
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* --------------------------
+   Main canvas area
+   -------------------------- */
+#main {
+  position: relative;
+  height: calc(100vh - var(--toolbar-height) - env(safe-area-inset-bottom, 0px));
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--canvas-bg);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* --------------------------
+   Users panel
+   -------------------------- */
+#users {
+  position: fixed;
+  right: 12px;
+  top: calc(var(--toolbar-height) + 10px);
+  background: var(--topbar-bg);
+  padding: 10px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 26px rgba(16, 24, 40, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  min-width: 160px;
+  z-index: 300;
+}
+
+.user-dot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.user-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+/* --------------------------
+   Cursor bubble
+   -------------------------- */
+.cursor {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 2px solid #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.12);
+  z-index: 1000;
+}
+
+/* --------------------------
+   Accessibility / focus
+   -------------------------- */
+button:focus,
+input:focus {
+  outline: 3px solid rgba(37, 99, 235, 0.12);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* --------------------------
+   Responsive adjustments
+   -------------------------- */
+@media (max-width: 900px) {
+  :root {
+    --gap: 10px;
+  }
+
+  .topbar {
+    height: 64px;
+    padding: 8px;
+  }
+
+  #name {
+    width: 120px;
+  }
+
+  #width {
+    width: 100px;
+  }
+
+  .width-label {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --toolbar-height: 56px;
+  }
+
+  .topbar {
+    padding: 8px;
+    height: var(--toolbar-height);
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .tool-label {
+    display: none;
+  }
+
+  .tools {
+    gap: 10px;
+  }
+
+  #name {
+    width: 100px;
+    font-size: 14px;
+  }
+
+  .tool-btn {
+    padding: 10px 12px;
+    min-height: 40px;
+  }
+
+  #width {
+    width: 80px;
+  }
+
+  .width-label {
+    display: none;
+  }
+
+  .right-controls {
+    margin-left: 0;
+  }
+
+  #users {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    top: auto;
+    position: fixed;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px;
+    justify-content: center;
+  }
+
+  .cursor {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --toolbar-height: 52px;
+  }
+
+  .topbar {
+    padding: 6px;
+    height: var(--toolbar-height);
+    gap: 6px;
+  }
+
+  #name {
+    width: 90px;
+    font-size: 13px;
+  }
+
+  .tool-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  #color {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* --------------------------
+   Utilities / small helpers
+   -------------------------- */
+.hidden {
+  display: none !important;
+}
+
+/* subtle divider on wide screens (keeps group spacing consistent) */
+@media (min-width: 980px) {
+  .tool-group + .tool-group {
+    border-left: 1px solid rgba(0, 0, 0, 0.03);
+    padding-left: 12px;
+    margin-left: 6px;
+  }
+}

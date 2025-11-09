@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Collaborative Canvas - Minimal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light">
+  <div class="topbar">
+    <div class="left-tools">
+      <input id="name" placeholder="Your name" />
+      <button id="joinBtn">Join</button>
+    </div>
+    <div class="tools" id="tools">
+      <div class="tool-group">
+        <div class="tool-label">Tools</div>
+        <div class="tool-buttons">
+          <button class="tool-btn selected" data-tool="brush" id="btnBrush" title="Brush">🖌</button>
+          <button class="tool-btn" data-tool="eraser" id="btnEraser" title="Eraser">🧽</button>
+          <button class="tool-btn" id="clearBtn" title="Clear">🗑</button>
+        </div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-label">Color</div>
+        <div class="color-row"><input id="color" type="color" value="#000000" /></div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-label">Stroke</div>
+        <div class="stroke-row"><input id="width" type="range" min="1" max="32" value="4" /><div class="width-label" id="widthLabel">4</div></div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-buttons">
+          <button id="undoBtn" title="Undo">Undo</button>
+          <button id="redoBtn" title="Rsedo">Redo</button>
+        </div>
+      </div>
+    </div>
+    <div class="right-controls">
+      <div class="theme-toggle">
+        <label class="theme-label">Theme</label>
+        <label class="switch"><input id="themeToggle" type="checkbox" /><span class="slider"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div id="main">
+    <canvas id="canvas" width="1200" height="800"></canvas>
+  </div>
+
+  <div id="users"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="canvas.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
